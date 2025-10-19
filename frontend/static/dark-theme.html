@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Fact Finder AI - Dark Theme</title>
+  <link rel="stylesheet" href="/static/style.css?v=<?php echo time(); ?>">
+  <style>
+    /* Inline critical CSS to ensure dark theme loads immediately */
+    body {
+      background: #000000 !important;
+      color: #e0e0e0 !important;
+    }
+    h1 {
+      color: #ff8c00 !important;
+    }
+    .card {
+      background: linear-gradient(145deg, #0a0a0a 0%, #1a1a1a 100%) !important;
+      border: 1px solid rgba(255, 140, 0, 0.2) !important;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔍 Fact Finder AI</h1>
+  
+  <div class="card">
+    <form id="searchForm">
+      <input 
+        type="text" 
+        id="query" 
+        placeholder="Ask me anything... (e.g., 'What are the health benefits of meditation?')" 
+        required
+        autocomplete="off"
+      >
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0;">
+        <label>
+          <input type="checkbox" id="use_external_search" checked>
+          🌐 Use External Search
+        </label>
+        
+        <label>
+          <input type="checkbox" id="use_reranking" checked>
+          ⚡ Use Reranking
+        </label>
+        
+        <label>
+          <input type="checkbox" id="use_vectordb" checked>
+          📊 Use Vector DB
+        </label>
+        
+        <label>
+          <input type="checkbox" id="use_agentic">
+          🤖 Use Agentic Mode
+        </label>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+        <div>
+          <label for="top_k" style="display: block; margin-bottom: 0.5rem;">
+            🎯 Top K Results: <span id="top_k_value">5</span>
+          </label>
+          <input type="number" id="top_k" min="1" max="20" value="5" style="width: 100%;">
+        </div>
+        
+        <div>
+          <label for="domain" style="display: block; margin-bottom: 0.5rem;">
+            🌍 Search Domain
+          </label>
+          <select id="domain" style="width: 100%;">
+            <option value="">All Domains</option>
+            <option value="health">Health & Medical</option>
+            <option value="technology">Technology</option>
+            <option value="science">Science</option>
+            <option value="business">Business</option>
+            <option value="education">Education</option>
+          </select>
+        </div>
+      </div>
+      
+      <button type="submit">🚀 Search</button>
+    </form>
+    
+    <div id="status" style="display: none; margin-top: 2rem;"></div>
+    <div id="results" style="margin-top: 2rem;"></div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

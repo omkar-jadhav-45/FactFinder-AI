@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>FactFinder AI — 3D Dark Theme</title>
+  <link rel="stylesheet" href="/static/style.css?v=dark-theme-2025">
+  <style>
+    /* Critical CSS - Dark Theme Override */
+    body { background: #000000 !important; color: #e0e0e0 !important; }
+    h1 { color: #ff8c00 !important; }
+    .card { background: linear-gradient(145deg, #0a0a0a 0%, #1a1a1a 100%) !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔍 FactFinder AI</h1>
+    
+    <div class="card">
+      <div class="form-row" style="justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+        <div id="meta-status" style="font-weight:600; color:#667eea;">Metadata logging: …</div>
+        <label style="gap:0.6rem">
+          <span>Enable logging</span>
+          <input type="checkbox" id="toggle-meta" />
+        </label>
+      </div>
+      <form id="research-form">
+        <div class="input-group">
+          <input type="text" id="query" placeholder="✨ Enter your research question..." required>
+        </div>
+        
+        <div class="form-row">
+          <label>
+            <input type="checkbox" id="use-llm">
+            <span>🧠 Use LLM synthesis</span>
+          </label>
+          <label>
+            <span>📄 Max pages:</span>
+            <input type="number" id="max-pages" min="2" max="20" value="8">
+          </label>
+            <label>
+              <span>🌐 Language:</span>
+              <select id="language">
+                <option value="english">English</option>
+                <option value="hindi">हिंदी (Hindi)</option>
+                <option value="marathi">मराठी (Marathi)</option>
+              </select>
+            </label>
+            <label>
+              <span>🎛️ Style:</span>
+              <select id="style">
+                <option value="balanced" selected>Balanced</option>
+                <option value="concise">Concise</option>
+                <option value="formal">Formal</option>
+                <option value="step-by-step">Step-by-step</option>
+                <option value="teacher">Teacher</option>
+                <option value="skeptical">Skeptical</option>
+                <option value="executive-summary">Executive summary</option>
+              </select>
+            </label>
+        </div>
+
+        <div class="form-row">
+          <label style="width:100%">
+            <span>📝 Brand Voice (optional):</span>
+            <textarea id="brand-voice" rows="2" placeholder="e.g., Friendly, optimistic, avoids jargon; uses short sentences and clear bullets."></textarea>
+          </label>
+        </div>
+        
+        <div class="id-row">
+          <label>
+            <span>👤 User ID (optional):</span>
+            <input type="text" id="user-id" placeholder="e.g., alice">
+          </label>
+          <label>
+            <span>🔑 Session ID (optional):</span>
+            <input type="text" id="session-id" placeholder="auto-generated">
+          </label>
+        </div>
+        
+        <button type="submit">🚀 Start Research</button>
+      </form>
+      
+      <div id="status"></div>
+    </div>
+    
+    <!-- Chat container -->
+    <div id="chat" class="card" style="margin-top:1.5rem; padding:1rem; max-height:520px; overflow:auto;">
+      <div id="messages"></div>
+      <div id="typing" style="display:none; color:#aaa; margin-top:0.5rem;">Assistant is typing…</div>
+    </div>
+
+    <!-- Chat tools -->
+    <div class="form-row" style="justify-content: flex-end; gap: 0.6rem; margin-top: 0.6rem;">
+      <button id="btn-history" type="button">🕘 Show History</button>
+      <button id="btn-clear-chat" type="button">🧹 Clear Chat</button>
+      <a href="install.html" class="btn" style="margin-left:1rem;">ℹ️ Info & Install</a>
+    </div>
+
+    <!-- History panel -->
+    <div id="history-panel" class="card" style="display:none; margin-top:1rem; padding:1rem;">
+      <div style="display:flex; justify-content: space-between; align-items:center;">
+        <h3 style="margin:0">💬 Chat History (current session)</h3>
+        <button id="btn-close-history" type="button">✖ Close</button>
+      </div>
+      <div id="history-list" style="margin-top:0.8rem; display:flex; flex-direction:column; gap:0.5rem;"></div>
+    </div>
+
+    <div id="result" style="display:none"></div>
+    <div id="steps"></div>
+  </div>
+  
+  <script src="/static/app.js"></script>
+</body>
+</html>

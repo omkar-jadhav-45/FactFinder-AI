@@ -1,0 +1,19 @@
+fastapi
+uvicorn[standard]
+httpx
+pydantic
+python-dotenv
+ddgs>=2.1.2
+duckduckgo-search>=6.2.10  # fallback if ddgs unavailable
+trafilatura
+beautifulsoup4
+tiktoken
+tenacity
+numpy
+scikit-learn
+orjson
+streamlit
+requests
+rich
+pytest
+asyncpg

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fact Finder AI - Install & Info</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { background: #18181b; color: #e5e7eb; font-family: 'Segoe UI', Arial, sans-serif; }
+    .container { max-width: 700px; margin: 2rem auto; background: #23232a; border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.3); padding: 2.5rem; }
+    h1, h2 { color: #60a5fa; }
+    .feature-list { margin: 1.5rem 0; }
+    .feature-list li { margin-bottom: 0.7rem; }
+    .install-section { background: #1f2937; border-radius: 12px; padding: 1.5rem; margin: 2rem 0; }
+    code, pre { background: #111827; color: #93c5fd; border-radius: 6px; padding: 0.2rem 0.5rem; }
+    .btn { display: inline-block; background: #2563eb; color: #fff; padding: 0.7rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 1.2rem; }
+    .btn:hover { background: #1e40af; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Fact Finder AI</h1>
+    <p>Your open-source research assistant. Ask questions, get evidence-based answers, and explore citations in real time.</p>
+    <h2>Features</h2>
+    <ul class="feature-list">
+      <li>Conversational chat UI (like ChatGPT/Gemini)</li>
+      <li>Multi-turn context with history</li>
+      <li>Streaming answers with live token updates</li>
+      <li>Evidence-based citations and research steps</li>
+      <li>Style and brand voice customization</li>
+      <li>Domain filtering and metadata logging (optional)</li>
+      <li>Easy local install (Windows, Mac, Linux, Docker)</li>
+    </ul>
+    <h2>Install & Run Locally</h2>
+    <div class="install-section">
+      <h3>Windows (Easy Way)</h3>
+      <ol>
+        <li>Double-click <code>start_backend.bat</code></li>
+        <li>Open your browser to <a href="http://127.0.0.1:8000">http://127.0.0.1:8000</a></li>
+      </ol>
+      <h3>Manual (All Platforms)</h3>
+      <pre><code>python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000</code></pre>
+      <h3>Docker</h3>
+      <pre><code>docker-compose up --build</code></pre>
+      <h3>API Key Setup</h3>
+      <ol>
+        <li>Copy <code>.env.example</code> to <code>.env</code></li>
+        <li>Paste your <code>OPENAI_API_KEY</code> or <code>GEMINI_API_KEY</code></li>
+        <li>Restart the backend</li>
+      </ol>
+      <h3>Verify</h3>
+      <ul>
+        <li>Visit <a href="http://127.0.0.1:8000/health">/health</a> (should show <code>{"status":"ok"}</code>)</li>
+        <li>Visit <a href="http://127.0.0.1:8000/settings/metadata">/settings/metadata</a> (shows key status)</li>
+      </ul>
+    </div>
+    <h2>Source & Documentation</h2>
+      <h2>Advanced Install Options</h2>
+      <div class="install-section">
+          <h2>Cloud Deployment Guide</h2>
+          <div style="margin-bottom:2rem;">
+            <h3>Azure Web App (Docker)</h3>
+            <ol>
+              <li>Push your code to GitHub (or any Git repo).</li>
+              <li>In Azure Portal, create a new <strong>Web App</strong> and select <strong>Docker</strong> as the runtime.</li>
+              <li>Configure the Docker build context to your repo root.</li>
+              <li>Set environment variables (API keys) in Azure App Settings or via <code>.env</code> file.</li>
+              <li>Deploy and browse to your app’s URL.</li>
+              <li>Reference: <a href="https://learn.microsoft.com/en-us/azure/app-service/quickstart-docker" target="_blank">Azure Docker Quickstart</a></li>
+            </ol>
+            <h3>Heroku (Python)</h3>
+            <ol>
+              <li>Add a <code>Procfile</code> to your repo with:<br><code>web: python -m uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT</code></li>
+              <li>Commit and push to Heroku Git.</li>
+              <li>Set your API keys in Heroku Config Vars.</li>
+              <li>Open your Heroku app URL.</li>
+              <li>Reference: <a href="https://devcenter.heroku.com/articles/getting-started-with-python" target="_blank">Heroku Python Guide</a></li>
+            </ol>
+            <h3>Generic Docker Cloud (e.g., AWS, GCP, DigitalOcean)</h3>
+            <ol>
+              <li>Build and push your Docker image to a registry (e.g., Docker Hub).</li>
+              <li>Deploy to your cloud’s container service (ECS, GKE, App Platform, etc.).</li>
+              <li>Set environment variables for API keys.</li>
+              <li>Expose port 8000 and set up HTTPS/domain as needed.</li>
+            </ol>
+          </div>
+        <h3>Cloud Deployment (Azure, Heroku, etc.)</h3>
+        <ul>
+          <li><strong>Azure Web App:</strong> Deploy with Docker or Python. See <a href="https://learn.microsoft.com/en-us/azure/app-service/quickstart-python?tabs=cmd%2Cbrowser" target="_blank">Azure Python Quickstart</a>.</li>
+          <li><strong>Heroku:</strong> Add a <code>Procfile</code> with <code>web: python -m uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT</code>. Push to Heroku Git.</li>
+          <li><strong>Other clouds:</strong> Use Docker image or Python runtime as supported.</li>
+        </ul>
+        <h3>Docker Compose with .env</h3>
+        <ol>
+          <li>Copy <code>.env.example</code> to <code>.env</code> and fill in keys.</li>
+          <li>Uncomment <code>env_file: .env</code> in <code>docker-compose.yml</code>.</li>
+          <li>Run <code>docker-compose up --build</code></li>
+        </ol>
+        <h3>Run as a Service</h3>
+        <ul>
+          <li><strong>Linux (systemd):</strong> Create a unit file to run uvicorn on boot.</li>
+          <li><strong>Windows:</strong> Use <a href="https://nssm.cc/" target="_blank">NSSM</a> to run as a Windows Service.</li>
+        </ul>
+        <h3>Custom Domain & HTTPS</h3>
+        <ol>
+          <li>Use a reverse proxy (nginx, Caddy) to route <code>yourdomain.com</code> to <code>localhost:8000</code>.</li>
+          <li>Enable HTTPS with Let's Encrypt or your provider.</li>
+        </ol>
+        <h3>Optional Integrations</h3>
+        <ul>
+          <li><strong>PostgreSQL:</strong> Set <code>PG_DSN</code> in <code>.env</code> for metadata logging.</li>
+          <li><strong>Pinecone/Qdrant:</strong> Add API keys and URLs for advanced vector search.</li>
+        </ul>
+      </div>
+    <a class="btn" href="https://github.com/your-org/factfinder-ai" target="_blank">View on GitHub</a>
+    <a class="btn" href="QUICKSTART.md" target="_blank">Quickstart Guide</a>
+    <a class="btn" href="README.md" target="_blank">Full Documentation</a>
+    <h2>Contact & Support</h2>
+    <p>For help or feedback, open an issue on GitHub or email <a href="mailto:support@example.com">support@example.com</a>.</p>
+    <p><a class="btn" href="index.html">← Back to Chat</a></p>
+  </div>
+</body>
+</html>

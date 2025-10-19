@@ -1,0 +1,16 @@
+version: '3.8'
+services:
+  factfinder:
+    build: .
+    container_name: factfinder-app
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - HTTP_TIMEOUT=15
+      - MAX_PAGES=8
+      # - OPENAI_API_KEY=sk-...
+      # - GEMINI_API_KEY=AIza...
+    # Uncomment to use your .env file
+    # env_file:
+    #   - .env
